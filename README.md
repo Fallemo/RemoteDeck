@@ -2,6 +2,14 @@
 
 A fast, lightweight, modern **Windows 11 desktop manager** for **TightVNC** and **Microsoft RDP** connections, built with **.NET 8 + WPF + Fluent UI**.
 
+## Screenshots
+
+### Light Mode · Command Center Dashboard
+![RemoteDeck Light Mode Dashboard](docs/dashboard-light.jpg)
+
+### Active Multi-Monitor VNC Session · Floating Pill Toolbar (Dark Mode)
+![RemoteDeck Active VNC Session](docs/session-dark.jpg)
+
 ## Features
 
 - **Modern Fluent UI** — Crisp **Light Mode** by default with instant **Dark Mode** toggle (`🌙 / ☀`), Windows 11 Mica backdrop, and a live Dashboard with online status counters and quick-launch cards.
