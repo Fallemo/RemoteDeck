@@ -1,0 +1,57 @@
+<ui:FluentWindow x:Class="RemoteDeck.Dialogs.SettingsDialog"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 Title="RemoteDeck Settings"
+                 Width="470" Height="500"
+                 WindowStartupLocation="CenterOwner"
+                 ResizeMode="NoResize"
+                 WindowBackdropType="Mica"
+                 ExtendsContentIntoTitleBar="True">
+    <Grid Margin="22,44,22,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Dual-Monitor Fullscreen (🖥×2)" FontSize="14" FontWeight="Bold" Margin="0,0,0,4" />
+                <TextBlock Text="Choose which 2 of your physical monitors should be used when opening a 2-monitor remote PC:"
+                           TextWrapping="Wrap" FontSize="12" Foreground="#64748B" Margin="0,0,0,10" />
+
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Remote Monitor 1 →" FontSize="11.5" Foreground="#64748B" Margin="0,0,0,4" />
+                        <ComboBox x:Name="CmbMon1" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Remote Monitor 2 →" FontSize="11.5" Foreground="#64748B" Margin="0,0,0,4" />
+                        <ComboBox x:Name="CmbMon2" />
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="Behavior &amp; Automation" FontSize="14" FontWeight="Bold" Margin="0,4,0,8" />
+                <CheckBox x:Name="ChkAutoReconnect" Content="Auto-reconnect VNC sessions when remote PC restarts" Margin="0,0,0,8" />
+                <CheckBox x:Name="ChkAutoPing" Content="Auto-refresh Online/Offline status every 60 seconds" Margin="0,0,0,8" />
+                <CheckBox x:Name="ChkMinimizeTray" Content="Minimize to System Tray on close (Global Hotkey: Ctrl+Shift+K)" Margin="0,0,0,16" />
+
+                <TextBlock Text="Backup &amp; Restore" FontSize="14" FontWeight="Bold" Margin="0,4,0,8" />
+                <StackPanel Orientation="Horizontal">
+                    <ui:Button Content="📤 Export Backup (.rdeck.json)" Click="BtnExportBackup_Click" Appearance="Secondary" Margin="0,0,10,0" />
+                    <ui:Button Content="📥 Restore Backup" Click="BtnRestoreBackup_Click" Appearance="Secondary" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <ui:Button Content="Cancel" Click="BtnCancel_Click" Margin="0,0,8,0" />
+            <ui:Button Content="Save Settings" Appearance="Primary" Click="BtnSave_Click" />
+        </StackPanel>
+    </Grid>
+</ui:FluentWindow>

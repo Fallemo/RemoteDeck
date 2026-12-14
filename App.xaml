@@ -1,0 +1,100 @@
+<Application x:Class="RemoteDeck.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ui:ThemesDictionary Theme="Light" />
+                <ui:ControlsDictionary />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Dynamic Theme Brushes (Light defaults; swapped at runtime by ThemeService) -->
+            <SolidColorBrush x:Key="AppBgBrush" Color="#F1F5F9" />
+            <SolidColorBrush x:Key="SidebarBgBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="TitleBarBgBrush" Color="#F8FAFC" />
+            <SolidColorBrush x:Key="CardBgBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="CardHoverBgBrush" Color="#F8FAFC" />
+            <SolidColorBrush x:Key="BorderSubtleBrush" Color="#E2E8F0" />
+            <SolidColorBrush x:Key="TextPrimaryBrush" Color="#0F172A" />
+            <SolidColorBrush x:Key="TextSecondaryBrush" Color="#475569" />
+            <SolidColorBrush x:Key="TextMutedBrush" Color="#94A3B8" />
+            <SolidColorBrush x:Key="SearchBgBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="TabBarBgBrush" Color="#E2E8F0" />
+            <SolidColorBrush x:Key="TabActiveBgBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="TabInactiveBgBrush" Color="#EDF2F7" />
+            <SolidColorBrush x:Key="FloatingPillBgBrush" Color="#F2FFFFFF" />
+            <SolidColorBrush x:Key="FloatingPillBorderBrush" Color="#CBD5E1" />
+            <SolidColorBrush x:Key="FloatingPillTextBrush" Color="#0F172A" />
+
+            <!-- Top TitleBar Button Style (Crisp Hover Feedback on Both Light & Dark Themes) -->
+            <Style x:Key="TitleBarActionButtonStyle" TargetType="Button">
+                <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="9,6" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="8"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="#1C2563EB" />
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#452563EB" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="#302563EB" />
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#702563EB" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Floating Toolbar Pill Button Style -->
+            <Style x:Key="ToolbarPillButtonStyle" TargetType="Button">
+                <Setter Property="Foreground" Value="{DynamicResource FloatingPillTextBrush}" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="8,3" />
+                <Setter Property="Margin" Value="2,0" />
+                <Setter Property="FontSize" Value="11.5" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd"
+                                    Background="{TemplateBinding Background}"
+                                    CornerRadius="10"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="#222563EB" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="#382563EB" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

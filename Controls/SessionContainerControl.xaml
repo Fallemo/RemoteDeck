@@ -1,0 +1,108 @@
+<UserControl x:Class="RemoteDeck.Controls.SessionContainerControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             Background="#101216">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition x:Name="RdpToolbarRow" Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Remote Desktop / VNC Host Surface -->
+        <ContentPresenter x:Name="HostSurface" Grid.Row="1" />
+
+        <!-- Floating Pill Toolbar (Overlay on Row 1 for VNC; Docked on Row 0 for RDP to avoid WinFormsHost airspace) -->
+        <Border x:Name="FloatingToolbar"
+                Grid.Row="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Margin="0,8,0,0"
+                Padding="12,5"
+                CornerRadius="20"
+                Background="{DynamicResource FloatingPillBgBrush}"
+                BorderBrush="{DynamicResource FloatingPillBorderBrush}"
+                BorderThickness="1"
+                Opacity="0.40"
+                MouseEnter="FloatingToolbar_MouseEnter"
+                MouseLeave="FloatingToolbar_MouseLeave">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.28" Color="Black" />
+            </Border.Effect>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <!-- Session Name + Status -->
+                <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="#22C55E" Margin="2,0,6,0" />
+                <TextBlock x:Name="SessionTitleText"
+                           Text="Session"
+                           Foreground="{DynamicResource FloatingPillTextBrush}"
+                           FontWeight="SemiBold"
+                           FontSize="12"
+                           VerticalAlignment="Center"
+                           Margin="0,0,8,0" />
+
+                <!-- Monitor Selector (VNC multi-monitor crop: All | Pan | 1 | 2 | 3) -->
+                <StackPanel x:Name="MonitorSelectorPanel" Orientation="Horizontal" Margin="0,0,6,0">
+                    <Border Background="#25FFFFFF" Width="1" Height="16" Margin="0,0,8,0" />
+                    <Button x:Name="BtnMonAll" Content="All" Click="BtnMonitor_Click" Tag="0"
+                            Style="{StaticResource ToolbarPillButtonStyle}" ToolTip="All monitors" />
+                    <Button x:Name="BtnEdgePan" Content="↔ Pan" Click="BtnEdgePan_Click"
+                            Style="{StaticResource ToolbarPillButtonStyle}" ToolTip="RustDesk-style edge pan: move mouse to screen edge to scroll across monitors" Visibility="Collapsed" />
+                    <Button x:Name="BtnMon1" Content="1" Click="BtnMonitor_Click" Tag="1"
+                            Style="{StaticResource ToolbarPillButtonStyle}" ToolTip="Monitor 1" />
+                    <Button x:Name="BtnMon2" Content="2" Click="BtnMonitor_Click" Tag="2"
+                            Style="{StaticResource ToolbarPillButtonStyle}" ToolTip="Monitor 2" />
+                    <Button x:Name="BtnMon3" Content="3" Click="BtnMonitor_Click" Tag="3"
+                            Style="{StaticResource ToolbarPillButtonStyle}" ToolTip="Monitor 3" Visibility="Collapsed" />
+                    <Button x:Name="BtnSingleFs" Content="⛶" Click="BtnSingleFullscreen_Click"
+                            Style="{StaticResource ToolbarPillButtonStyle}" ToolTip="Fullscreen on 1 Monitor" />
+                    <Button x:Name="BtnDualFs" Content="🖥×2" Click="BtnDualFullscreen_Click"
+                            Style="{StaticResource ToolbarPillButtonStyle}" ToolTip="Dual-Monitor Fullscreen: map remote monitors 1 &amp; 2 onto your physical monitors" Visibility="Collapsed" />
+                    <Button x:Name="BtnSplitLeft" Content="◀|" Click="BtnSplitLeft_Click"
+                            Style="{StaticResource ToolbarPillButtonStyle}" ToolTip="Nudge 2-monitor split line left" Visibility="Collapsed" />
+                    <Button x:Name="BtnSplitRight" Content="|▶" Click="BtnSplitRight_Click"
+                            Style="{StaticResource ToolbarPillButtonStyle}" ToolTip="Nudge 2-monitor split line right" Visibility="Collapsed" />
+                </StackPanel>
+
+                <Border Background="#25FFFFFF" Width="1" Height="16" Margin="2,0,6,0" />
+
+                <!-- View-Only / Control Toggle (VNC) -->
+                <Button x:Name="BtnViewOnly" Content="👁 View" Click="BtnViewOnly_Click"
+                        Style="{StaticResource ToolbarPillButtonStyle}" ToolTip="Toggle View-Only / Control" />
+
+                <!-- Zoom Slider + Fit button -->
+                <Button x:Name="BtnScale" Content="Fit" Click="BtnScale_Click"
+                        Style="{StaticResource ToolbarPillButtonStyle}" ToolTip="Reset to Fit to Window" />
+                <Slider x:Name="ZoomSlider" Width="82" Minimum="0.5" Maximum="2.5" Value="1.0"
+                        VerticalAlignment="Center" Margin="2,0,2,0"
+                        ValueChanged="ZoomSlider_ValueChanged"
+                        ToolTip="Zoom In / Out (50% - 250%)" />
+                <TextBlock x:Name="TxtZoomPct" Text="Fit" FontSize="10.5" Foreground="#94A3B8"
+                           VerticalAlignment="Center" Width="32" TextAlignment="Center" Margin="0,0,4,0" />
+
+                <!-- Ctrl+Alt+Del -->
+                <Button Content="CAD" Click="BtnCtrlAltDel_Click"
+                        Style="{StaticResource ToolbarPillButtonStyle}" ToolTip="Send Ctrl+Alt+Del" />
+
+                <!-- Paste as Keystrokes (Type Clipboard) -->
+                <Button x:Name="BtnTypeClipboard" Content="📋 Type" Click="BtnTypeClipboard_Click"
+                        Style="{StaticResource ToolbarPillButtonStyle}" ToolTip="Type Clipboard as Keystrokes (great for Lock Screen passwords)" />
+
+                <!-- Save Quick Connect to List -->
+                <Button x:Name="BtnSaveQuick" Content="💾 Save" Click="BtnSaveQuick_Click" Visibility="Collapsed"
+                        Style="{StaticResource ToolbarPillButtonStyle}" ToolTip="Save this Quick Connect IP to your sidebar list" />
+
+                <!-- Screenshot -->
+                <Button Content="📷" Click="BtnScreenshot_Click"
+                        Style="{StaticResource ToolbarPillButtonStyle}" ToolTip="Capture Screenshot" />
+
+                <!-- Detach to separate window -->
+                <Button Content="⧉" Click="BtnDetach_Click"
+                        Style="{StaticResource ToolbarPillButtonStyle}" ToolTip="Detach to separate window (multi-monitor)" />
+
+                <!-- Reconnect -->
+                <Button Content="↻" Click="BtnReconnect_Click"
+                        Style="{StaticResource ToolbarPillButtonStyle}" ToolTip="Reconnect" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

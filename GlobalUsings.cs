@@ -1,0 +1,17 @@
+global using Application = System.Windows.Application;
+global using UserControl = System.Windows.Controls.UserControl;
+global using MouseEventArgs = System.Windows.Input.MouseEventArgs;
+global using KeyEventArgs = System.Windows.Input.KeyEventArgs;
+global using Point = System.Windows.Point;
+global using Brushes = System.Windows.Media.Brushes;
+global using Brush = System.Windows.Media.Brush;
+global using Color = System.Windows.Media.Color;
+global using Button = System.Windows.Controls.Button;
+global using Clipboard = System.Windows.Clipboard;
+global using OpenFileDialog = Microsoft.Win32.OpenFileDialog;
+global using SaveFileDialog = Microsoft.Win32.SaveFileDialog;
+global using Orientation = System.Windows.Controls.Orientation;
+global using Cursors = System.Windows.Input.Cursors;
+global using DragEventArgs = System.Windows.DragEventArgs;
+global using DataObject = System.Windows.DataObject;
+global using DragDropEffects = System.Windows.DragDropEffects;
